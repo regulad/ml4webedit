@@ -1,8 +1,9 @@
-# Dependabot keeps every pinned version current: the app's npm packages, in package-lock.json, and GitHub Actions.
+# Dependabot keeps every pinned version current: the app's npm packages, in package-lock.json, GitHub Actions, and
+# the pre-commit hook's revision (.pre-commit-config.yaml).
 #
 # Each ecosystem gets one PR a week grouping its minor and patch updates. workflows/dependabot-auto-merge.yml has GitHub
-# merge the npm group, and security updates, once Vercel's preview build and CI pass, and a merge to main deploys. These
-# wait for a person:
+# merge the npm and pre-commit groups, and security updates, once Vercel's preview build and CI pass, and a merge to
+# main deploys. These wait for a person:
 # - the actions group, since workflow changes get a review;
 # - major updates, which come as PRs of their own.
 #
@@ -35,4 +36,19 @@ updates:
       default-days: 14
     groups:
       actions:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    cooldown:
+      default-days: 14
+    # The shared settings (regulad/.github) delete any label they don't list.
+    labels: ["dependencies"]
+    groups:
+      pre-commit:
         update-types: ["minor", "patch"]

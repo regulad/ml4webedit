@@ -34,3 +34,8 @@ Production builds make a Sentry release named for the deployed commit and upload
 ## Versions
 
 The version is the release date, `YYYY.M.D`, as the app exposes no API: `package.json`'s `version` is the date of the latest release.
+
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate the iteration of this project.
